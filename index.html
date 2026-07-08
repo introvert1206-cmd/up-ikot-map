@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>UP Ikot Jeepney Route</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<script>
+
+// Center the map on UP Diliman
+var map = L.map('map').setView([14.6535, 121.0680], 16);
+
+// OpenStreetMap basemap
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(map);
+
+// ==============================
+// Replace these coordinates
+// with your UP Ikot route
+// ==============================
+
+var route = [
+
+    [14.64765833,121.0647194],
+[14.64770278,121.0651139],
+[14.64762222,121.0669528],
+[14.64717778,121.068],
+[14.64753889,121.0690083],
+[14.64854167,121.0689944],
+[14.64893611,121.0689833],
+[14.65015337,121.0685358],
+[14.65173913,121.0685729],
+[14.65245531,121.0689246],
+[14.65247071,121.0704393],
+[14.65260096,121.0717343],
+[14.65388496,121.0719774],
+[14.65425034,121.0730144],
+[14.6560352,121.0729307],
+[14.6574856,121.0726942],
+[14.6592914,121.0727433],
+[14.65947516,121.0721107],
+[14.65944548,121.069153],
+[14.65945513,121.0685486],
+[14.65871345,121.0684843],
+[14.65772969,121.0685297],
+[14.6577277482644,121.068511157528],
+[14.65756389,121.0669778],
+[14.65759167,121.0650972],
+[14.65766389,121.0638778],
+[14.65772222,121.0625944],
+[14.65644444,121.0623417],
+[14.65516389,121.0623444],
+[14.652714,121.0623361],
+[14.6521416,121.0623361],
+[14.65109,121.062363],
+[14.6504027,121.0623139],
+[14.64968889,121.0623167],
+[14.64819167,121.0623083],
+[14.64732222,121.0624806],
+[14.64764444,121.0641417],
+[14.64765833,121.0647194]
+
+];
+
+// Draw the route
+var polyline = L.polyline(route, {
+    color: 'green',
+    weight: 6
+}).addTo(map);
+
+// Zoom to fit the route
+map.fitBounds(polyline.getBounds());
+
+// Optional: Add markers
+route.forEach(function(point){
+    L.circleMarker(point,{
+        radius:4
+    }).addTo(map);
+});
+
+</script>
+
+</body>
+</html>
